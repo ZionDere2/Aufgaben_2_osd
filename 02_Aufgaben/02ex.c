@@ -25,7 +25,11 @@ int sum_divisible_both(int n) {
     durch `7` *als auch* durch `13` teilbar sind.
     */
     /* BEGIN CHANGES */
-
+    for (int i = 0; i <= n; i++) {
+        if (i % 7 == 0 && i % 13 == 0) {
+            result += i;
+        }
+    }
     /* END CHANGES */
     return result;
 }
@@ -38,7 +42,11 @@ int sum_divisible_or(int n) {
     durch `7` *oder* durch `13` teilbar sind (das beinhaltet auch die Zahlen, die durch beides teilbar sind).
     */
     /* BEGIN CHANGES */
-
+    for (int i = 0; i <= n; i++) {
+        if (i % 7 == 0 || i % 13 == 0) {
+            result += i;
+        }
+    }
     /* END CHANGES */
     return result;
 }
@@ -51,7 +59,14 @@ int sum_divisible_either(int n) {
     durch `7` *oder* durch `13` teilbar sind (aber nicht durch beides).
     */
     /* BEGIN CHANGES */
+    for (int i = 0; i <= n; i++) {
+        int divisible_by_7 = (i % 7 == 0);
+        int divisible_by_13 = (i % 13 == 0);
 
+        if (divisible_by_7 != divisible_by_13) {
+            result += i;
+        }
+    }
     /* END CHANGES */
     return result;
 }
@@ -64,7 +79,13 @@ int signum(int x) {
     `1` falls `x` strikt positiv ist.
     */
     /* BEGIN CHANGES */
-
+    if (x > 0) {
+        result = 1;
+    } else if (x < 0) {
+        result = -1;
+    } else {
+        result = 0;
+    }
     /* END CHANGES */
     return result;
 }
@@ -79,7 +100,15 @@ int is_leapyear(int year) {
     Weisen Sie der Variable `result` den Wert `1` zu, falls `year` ein Schaltjahr ist, und ansonsten `0`.
     */
     /* BEGIN CHANGES */
-
+    if (year % 400 == 0) {
+        result = 1;
+    } else if (year % 100 == 0) {
+        result = 0;
+    } else if (year % 4 == 0) {
+        result = 1;
+    } else {
+        result = 0;
+    }
     /* END CHANGES */
     return result;
 }
@@ -91,7 +120,14 @@ int greatest_of_three(int a, int b, int c) {
     Weisen Sie der Variable `result` den größten Wert zu, den eine der drei Variablen `a`, `b`, `c` hat.
     */
     /* BEGIN CHANGES */
-    
+    result = a;
+
+    if (b > result) {
+        result = b;
+    }
+    if (c > result) {
+        result = c;
+    }
     /* END CHANGES */
     return result;
 }
@@ -108,7 +144,25 @@ int least_common_multiple_with_8(int n) {
     Weisen Sie der Variable 'result' das kleinste gemeinsame Vielfache von 'n' und '8' zu.
     */
     /* BEGIN CHANGES */
+    long long abs_n = n;
 
+    if (abs_n < 0) {
+        abs_n = -abs_n;
+    }
+
+    long long a = abs_n;
+    long long b = 8;
+
+    while (b != 0) {
+        long long temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    if (abs_n != 0) {
+        long long lcm = (abs_n / a) * 8;
+        result = (int) lcm;
+    }
     /* END CHANGES */
     return result;
 }
@@ -123,7 +177,9 @@ int sum_least_common_multiples_with_8(int n) {
     'n := 3' der Wert '8 + 8 + 24 = 40'
     */
     /* BEGIN CHANGES */
-
+    for (int i = 1; i <= n; i++) {
+        result += least_common_multiple_with_8(i);
+    }
     /* END CHANGES */
     return result;
 }
