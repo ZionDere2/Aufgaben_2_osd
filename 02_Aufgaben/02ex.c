@@ -144,24 +144,20 @@ int least_common_multiple_with_8(int n) {
     Weisen Sie der Variable 'result' das kleinste gemeinsame Vielfache von 'n' und '8' zu.
     */
     /* BEGIN CHANGES */
-    long long abs_n = n;
+    if (n != 0) {
+        int abs_n = n;
 
-    if (abs_n < 0) {
-        abs_n = -abs_n;
-    }
+        if (abs_n < 0) {
+            abs_n = -abs_n;
+        }
 
-    long long a = abs_n;
-    long long b = 8;
+        int multiple = abs_n;
 
-    while (b != 0) {
-        long long temp = b;
-        b = a % b;
-        a = temp;
-    }
+        while (multiple % 8 != 0) {
+            multiple += abs_n;
+        }
 
-    if (abs_n != 0) {
-        long long lcm = (abs_n / a) * 8;
-        result = (int) lcm;
+        result = multiple;
     }
     /* END CHANGES */
     return result;
